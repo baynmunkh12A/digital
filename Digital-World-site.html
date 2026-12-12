@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дижитал Ертөнц</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&subset=cyrillic&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--navy:#0B0720;--royal:#2A0F5E;--yel:#C4B5FD;--yel2:#DDD6FE;--brown:#A78BFA;--brown2:#4C3A9A;--sand:#130C33;--page:#07041A;--ink:#F5F3FF;--on-dark:#fff;--badge-text:#0B0720;--accent-on-dark:#C4B5FD;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:dark}
+html.th-white{--navy:#000;--royal:#000;--yel:#fff;--yel2:#e5e5e5;--brown:#fff;--brown2:#fff;--sand:#000;--page:#000;--ink:#fff;--on-dark:#fff;--badge-text:#000;--accent-on-dark:#fff}
+html.th-cream{color-scheme:light;--navy:#3B2A1E;--royal:#4A3525;--yel:#E8B923;--yel2:#D9A514;--brown:#4A3525;--brown2:#6B4A2E;--sand:#FBF6E9;--page:#F3EAD3;--ink:#2B1D12;--on-dark:#FBF6E9;--badge-text:#fff;--accent-on-dark:#F2C94C}
+html.th-cream :focus-visible{outline-color:#2B1D12;box-shadow:0 0 0 3px #fff}
+html.hc{color-scheme:dark;--navy:#000;--royal:#000;--yel:#FFE600;--yel2:#fff;--brown:#FFE600;--brown2:#FFE600;--sand:#000;--page:#000;--ink:#fff;--on-dark:#fff;--badge-text:#000;--accent-on-dark:#FFE600}
+html.hc .card{border-width:4px}
+html.hc .btn{border-width:4px}
+html.hc a,html.hc p{text-decoration-thickness:2px}
+.tgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.7;background:var(--page);color:var(--ink)}
+html.calm,html.calm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:focus-visible{outline:5px solid #FACC15;outline-offset:3px;box-shadow:0 0 0 3px #fff;border-radius:8px}
+.bar{background:var(--navy);color:var(--on-dark);border-bottom:4px solid var(--yel)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--royal));color:var(--on-dark)}
+.hero{border-bottom:4px solid #FACC15}
+.card{background:var(--sand);color:var(--ink);border:3px solid var(--brown2);border-radius:20px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.btn{min-height:48px;padding:8px 20px;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:3px solid transparent;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;line-height:1.3}
+.btn-y{background:var(--yel);color:var(--navy);border-color:var(--yel2)}
+.btn-y:hover{background:var(--yel2)}
+.btn-o{background:transparent;color:var(--on-dark);border-color:var(--on-dark)}
+.btn-b{background:var(--sand);color:var(--ink);border-color:var(--brown2)}
+.btn[aria-pressed="true"]{background:var(--yel);color:var(--navy);border-color:var(--yel2)}
+.badge{background:var(--brown);color:var(--badge-text);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85em}
+.num{background:var(--yel);color:var(--navy);border-radius:999px}
+.thumb{background:linear-gradient(135deg,var(--navy),var(--royal));color:var(--accent-on-dark);border-radius:16px;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:3px solid var(--brown2);cursor:pointer}
+.thumb:hover .pl{transform:scale(1.1)}
+.pl{background:var(--yel);color:var(--navy);width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.heading-accent{color:var(--accent-on-dark)}
+.navlink{color:var(--on-dark);font-weight:700;padding:10px 14px;border-radius:10px;display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--yel)}
+.navlink:hover{background:rgba(255,255,255,.12)}
+footer{background:var(--navy);color:var(--on-dark);border-top:4px solid var(--yel)}
+.kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;background:var(--page);color:var(--ink);border:2px solid var(--brown2);border-radius:6px;padding:0 6px}
+
+/* ===== NovaPanel-style theme (default theme only; white / cream / high-contrast keep their own look) ===== */
+html:not(.th-white):not(.th-cream):not(.hc) body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.35),transparent 60%),radial-gradient(700px 500px at -5% 40%,rgba(59,30,140,.35),transparent 60%),#07041A;background-attachment:fixed}
+html:not(.th-white):not(.th-cream):not(.hc) .bar{background:rgba(11,7,32,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(167,139,250,.3)}
+html:not(.th-white):not(.th-cream):not(.hc) .hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(167,139,250,.3);background:radial-gradient(520px 320px at 88% 20%,rgba(139,92,246,.55),transparent 65%),linear-gradient(135deg,#0B0720,#1B0B4A 60%,#2A0F5E)}
+html:not(.th-white):not(.th-cream):not(.hc) .hero>*{position:relative;z-index:1}
+html:not(.th-white):not(.th-cream):not(.hc) .hero::before{content:"";position:absolute;z-index:0;right:-70px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#C4B5FD,#7C3AED 45%,#2E1065 80%);box-shadow:0 0 90px rgba(139,92,246,.7);opacity:.85}
+html:not(.th-white):not(.th-cream):not(.hc) .hero::after{content:"";position:absolute;z-index:0;right:150px;top:70px;width:520px;height:90px;border-radius:50%;border:2px solid rgba(196,181,253,.45);transform:rotate(-22deg);box-shadow:0 0 30px rgba(139,92,246,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .hero h1,html:not(.th-white):not(.th-cream):not(.hc) .hero .heading-accent{text-shadow:0 0 28px rgba(139,92,246,.7)}
+html:not(.th-white):not(.th-cream):not(.hc) .card{background:linear-gradient(160deg,rgba(124,58,237,.22),rgba(19,12,51,.92) 70%);border:1px solid rgba(167,139,250,.35);border-radius:22px;box-shadow:0 10px 30px rgba(5,2,20,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+html:not(.th-white):not(.th-cream):not(.hc) .card:hover{box-shadow:0 14px 38px rgba(124,58,237,.35);border-color:rgba(196,181,253,.6)}
+html:not(.th-white):not(.th-cream):not(.hc) li.card:nth-child(4n+2){background:linear-gradient(160deg,rgba(37,99,235,.28),rgba(10,16,48,.92) 70%);border-color:rgba(96,165,250,.4)}
+html:not(.th-white):not(.th-cream):not(.hc) li.card:nth-child(4n+3){background:linear-gradient(160deg,rgba(22,163,74,.26),rgba(8,26,24,.92) 70%);border-color:rgba(74,222,128,.4)}
+html:not(.th-white):not(.th-cream):not(.hc) li.card:nth-child(4n+4){background:linear-gradient(160deg,rgba(225,29,72,.26),rgba(36,10,30,.92) 70%);border-color:rgba(251,113,133,.4)}
+html:not(.th-white):not(.th-cream):not(.hc) .btn{border-radius:14px;border-width:1px}
+html:not(.th-white):not(.th-cream):not(.hc) .btn-y,html:not(.th-white):not(.th-cream):not(.hc) .btn[aria-pressed="true"]{background:linear-gradient(135deg,#6D28D9,#7C3AED);color:#fff;border-color:#A78BFA;box-shadow:0 6px 20px rgba(124,58,237,.45)}
+html:not(.th-white):not(.th-cream):not(.hc) .btn-y:hover{background:linear-gradient(135deg,#7C3AED,#8B5CF6)}
+html:not(.th-white):not(.th-cream):not(.hc) .btn-o{border-color:rgba(196,181,253,.6);background:rgba(124,58,237,.12)}
+html:not(.th-white):not(.th-cream):not(.hc) .btn-b{background:rgba(124,58,237,.16);border-color:rgba(167,139,250,.45)}
+html:not(.th-white):not(.th-cream):not(.hc) .badge{background:rgba(167,139,250,.95)}
+html:not(.th-white):not(.th-cream):not(.hc) .num{background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff}
+html:not(.th-white):not(.th-cream):not(.hc) .thumb{background:radial-gradient(circle at 70% 30%,rgba(139,92,246,.6),transparent 60%),linear-gradient(135deg,#0B0720,#2A0F5E);border:1px solid rgba(167,139,250,.4);box-shadow:inset 0 0 40px rgba(124,58,237,.25)}
+html:not(.th-white):not(.th-cream):not(.hc) .pl{background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff;box-shadow:0 0 28px rgba(139,92,246,.8)}
+html:not(.th-white):not(.th-cream):not(.hc) .navlink{text-decoration:none;border:1px solid transparent}
+html:not(.th-white):not(.th-cream):not(.hc) .navlink:hover{background:linear-gradient(135deg,rgba(109,40,217,.6),rgba(124,58,237,.35));border-color:rgba(167,139,250,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) footer{background:rgba(11,7,32,.9);border-top:1px solid rgba(167,139,250,.3)}
+html:not(.th-white):not(.th-cream):not(.hc) .kbd{background:rgba(124,58,237,.2);border-color:rgba(167,139,250,.5)}
+
+.shell{display:flex;min-height:100vh}.content{flex:1;min-width:0}
+.side{width:264px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;gap:22px;background:var(--navy);border-right:1px solid var(--brown2);color:var(--on-dark)}
+.brand{display:flex;gap:12px;align-items:center}.brand small{opacity:.8}
+.logo{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--yel);color:var(--navy);flex:none}
+.snav{display:grid;gap:6px}
+.snav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:600;color:var(--on-dark);text-decoration:none;min-height:48px;border:1px solid transparent}
+.snav a:hover{background:rgba(255,255,255,.1)}
+.snav a[aria-current=true]{background:var(--yel);color:var(--navy)}
+.sidepromo{margin-top:auto;padding:16px;border-radius:20px;border:1px solid var(--brown2);text-align:center}
+.dash{display:grid;gap:20px;padding:24px 16px 8px;max-width:72rem;margin:0 auto}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.stat{padding:16px;border-radius:20px;border:1px solid var(--brown2);background:var(--sand);color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.stat .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.stat .v{font-size:2rem;font-weight:800;line-height:1.1}
+.row2{display:grid;gap:20px}.panel{padding:20px}
+.meter{height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}.meter>i{display:block;height:100%;border-radius:99px;background:var(--yel)}
+.toprow{display:flex;align-items:center;gap:12px}
+.promo{position:relative;overflow:hidden}
+@media(min-width:900px){.row2{grid-template-columns:2fr 1fr}.row3{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1023px){.shell{display:block}.side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--brown2)}.snav{display:flex}.snav a{white-space:nowrap}.brand small,.sidepromo{display:none}.brand{flex:none}}
+html:not(.th-white):not(.th-cream):not(.hc) .side{background:linear-gradient(180deg,#0E0830,#07041A);border-right-color:rgba(167,139,250,.25)}
+html:not(.th-white):not(.th-cream):not(.hc) .snav a[aria-current=true]{background:linear-gradient(135deg,#6D28D9,#8B5CF6);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.5);border-color:rgba(196,181,253,.6)}
+html:not(.th-white):not(.th-cream):not(.hc) .logo{background:linear-gradient(135deg,#7C3AED,#C084FC);color:#fff;box-shadow:0 0 22px rgba(139,92,246,.7)}
+html:not(.th-white):not(.th-cream):not(.hc) .sidepromo{background:linear-gradient(160deg,rgba(124,58,237,.3),rgba(19,12,51,.9));border-color:rgba(167,139,250,.4)}
+html:not(.th-white):not(.th-cream):not(.hc) .stat{box-shadow:0 10px 30px rgba(5,2,20,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .st1{background:linear-gradient(160deg,rgba(124,58,237,.45),rgba(19,12,51,.95));border-color:rgba(167,139,250,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .st2{background:linear-gradient(160deg,rgba(37,99,235,.45),rgba(10,16,48,.95));border-color:rgba(96,165,250,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .st3{background:linear-gradient(160deg,rgba(22,163,74,.42),rgba(8,26,24,.95));border-color:rgba(74,222,128,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .st4{background:linear-gradient(160deg,rgba(225,29,72,.42),rgba(36,10,30,.95));border-color:rgba(251,113,133,.5)}
+html:not(.th-white):not(.th-cream):not(.hc) .meter>i{background:linear-gradient(90deg,#7C3AED,#C084FC)}
+html:not(.th-white):not(.th-cream):not(.hc) .promo{background:linear-gradient(135deg,rgba(76,29,149,.9),rgba(124,58,237,.55)),#1B0B4A}
+html:not(.th-white):not(.th-cream):not(.hc) .promo::after{content:"";position:absolute;right:-10px;bottom:0;width:230px;height:110px;background:linear-gradient(135deg,#C4B5FD,#4C1D95);clip-path:polygon(0 100%,35% 25%,52% 55%,72% 8%,100% 100%);opacity:.55}
+html:not(.th-white):not(.th-cream):not(.hc) .promo>*{position:relative;z-index:1}
+
+/* ===== Typography & detail polish ===== */
+body{font-size:1.0625rem;line-height:1.7;letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{letter-spacing:-.012em;line-height:1.2;text-wrap:balance}
+h1{line-height:1.12}
+p,li{text-wrap:pretty}
+.muted{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-top:2.5rem;font-size:.9rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-on-dark)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+main section>h2{position:relative;padding-bottom:.6rem}
+main section>h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;background:var(--yel)}
+.card h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+.card h4{font-size:1.05rem;letter-spacing:.01em}
+.card p{line-height:1.7}
+.badge{font-size:.8rem;letter-spacing:.04em;padding:3px 12px}
+.btn{font-size:1rem;letter-spacing:.01em;transition:background .2s,box-shadow .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.stat span:not(.ic):not(.v){font-size:.95rem;font-weight:600;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.stat .v{letter-spacing:-.02em}
+.panel h2{font-size:1.2rem}
+.toprow .grow{line-height:1.35;font-size:1rem}
+.snav a{font-size:1rem}
+.brand b{letter-spacing:-.01em}
+html:not(.th-white):not(.th-cream):not(.hc) h1 .heading-accent{background:linear-gradient(90deg,#DDD6FE,#A78BFA 60%,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+html:not(.th-white):not(.th-cream):not(.hc) .eyebrow{color:#C4B5FD}
+html:not(.th-white):not(.th-cream):not(.hc) main section>h2::after{background:linear-gradient(90deg,#7C3AED,#C084FC)}
+html:not(.th-white):not(.th-cream):not(.hc) .card{backdrop-filter:blur(6px)}
+@media(min-width:768px){.dash{padding-top:32px}}
+@media(max-width:640px){body{font-size:1rem}.eyebrow{margin-top:1.5rem}.stat .v{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+var h=React.createElement,useState=React.useState,useEffect=React.useEffect,useRef=React.useRef;
+
+/* Lucide icon paths (24x24, stroke) */
+var ICONS={
+ accessibility:'<circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>',
+ volume:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+ stop:'<rect width="18" height="18" x="3" y="3" rx="2"/>',
+ contrast:'<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/>',
+ pause:'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+ play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+ monitor:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+ msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ grad:'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+ vr:'<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/>',
+ wifi:'<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ redo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
+};
+function Icon(p){return h('svg',{width:p.size||22,height:p.size||22,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':'true',focusable:'false',dangerouslySetInnerHTML:{__html:ICONS[p.name]}})}
+
+/* EMBED: true only when the site is hosted on its own domain (the artifact viewer blocks embedded YouTube). */
+var EMBED=true;
+/* Add a real YouTube video ID (11 characters) in videoId to play inside the page. */
+var COURSES=[
+ {id:'v1',cat:"Анхан шат",level:"Анхан шат",title:"Компьютерын технологи (Computer Technology)",videoId:"QtDAzhiTXC4",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v2',cat:"Анхан шат",level:"Анхан шат",title:"Интернэт (Internet)",videoId:"7_LPdttKXPc",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v3',cat:"Дунд шат",level:"Дунд шат",title:"Хиймэл оюун ухаан (Artificial Intelligence — AI)",videoId:"Yq0QkCxoTHM",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v4',cat:"Дунд шат",level:"Дунд шат",title:"Ухаалаг төхөөрөмж ба Туслах технологи (Assistive Technology)",videoId:"y7na_2jkb7A",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v5',cat:"Дунд шат",level:"Дунд шат",title:"Кибер аюулгүй байдал (Cybersecurity)",videoId:"inWWhr5tnEA",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v6',cat:"Дунд шат",level:"Дунд шат",title:"Сошиал медиа (Social Media)",videoId:"PNj9zBBksMU",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v7',cat:"Анхан шат",level:"Анхан шат",title:"Дижитал боловсрол (Digital Education)",videoId:"DJnqZgHFV40",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v8',cat:"Дунд шат",level:"Дунд шат",title:"Дижитал санхүү (Digital Finance)",videoId:"-EoNrg_DR3s",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v9',cat:"Дунд шат",level:"Дунд шат",title:"Үүлэн тооцоолол (Cloud Computing)",videoId:"M988_fsOSWo",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v10',cat:"Дунд шат",level:"Дунд шат",title:"Виртуал болон Өргөтгөсөн бодит байдал (VR / AR)",videoId:"h3rKvsFTfPA",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v11',cat:"Дунд шат",level:"Дунд шат",title:"Интернэт зүйлс (Internet of Things — IoT)",videoId:"6mBO2vqLv38",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."},
+ {id:'v12',cat:"Анхан шат",level:"Анхан шат",title:"Судалгаа ба Мэдлэг шалгах тест (Research & Interactive Tests)",videoId:"tWXX5RVdZgU",
+  sum:"Энэ сэдвийн тухай товч танилцуулга видео. Видео нь англи хэл дээр байна, YouTube-ийн автомат орчуулгын subtitle-ийг асааж үзэх боломжтой."}
+];
+var VIDEO_IDS=["QtDAzhiTXC4", "7_LPdttKXPc", "Yq0QkCxoTHM", "y7na_2jkb7A", "inWWhr5tnEA", "PNj9zBBksMU", "DJnqZgHFV40", "-EoNrg_DR3s", "M988_fsOSWo", "h3rKvsFTfPA", "6mBO2vqLv38", "tWXX5RVdZgU"];
+var TABS=['Бүх хичээл','Анхан шат','Дунд шат'];
+var STEPS=[
+ ['1. Харах горимоо тохируулах','Хуудасны хамгийн дээд хэсэгт байрлах самбараас үсгийн хэмжээг томруулах, өндөр ялгаралтай горим асаах эсвэл хуудсыг дуугаар сонсох тохиргоог сонгоно уу.'],
+ ['2. Сурах сэдвээ сонгох','Компьютер, Интернэт аюулгүй байдал, Хиймэл оюун ухаан (AI) гэсэн ангиллаас өөрт хэрэгтэй хичээлээ сонгоно уу.'],
+ ['3. Видео үзэх ба Тайлбар унших','Хичээл бүрийг YouTube видео хэлбэрээр үзэхээс гадна сонсголын бэрхшээлтэй хэрэглэгчдэд зориулсан бүрэн бичвэр тайлбарыг нээж унших боломжтой.']
+];
+var STATS=[];
+var SIZES=[['Энгийн үсэг',100],['Том үсэг',125],['Маш том үсэг',150]];
+
+var GROUPS=['Компьютер ба Интернэт','AI ба Орчин үеийн технологи','Кибер аюулгүй байдал ба Санхүү','Үүлэн технологи ба IoT'];
+/* [title, icon, group(0=all only), level, base, practice, access] */
+var LESSONS=[
+ ["Компьютерын технологи (Computer Technology)","monitor",1,"Анхан шат",
+  "Компьютерын технологи нь орчин үеийн дижитал мэдлэгийн суурь юм. Үүнд компьютерын техник хангамж (дэлгэц, гар, процессор) болон үйлдлийн систем (Windows, macOS), файл хавтас үүсгэх, баримт бичиг боловсруулах суурь үйлдлүүд багтана.",
+  "Хулгана ашиглахгүйгээр зөвхөн гарын товчлуураар компьютер удирдах боломжтой. Жишээлбэл: `Tab` товчоор дараагийн цэс рүү шилжих, `Enter` товчоор сонгох, `Alt + Tab` хослолоор нээлттэй цонхнуудын хооронд хурдан шилжих, `Ctrl + C` болон `Ctrl + V` хослолоор текст хуулж буулгах зэрэг нь ажлыг хэд дахин хөнгөвчилдөг.",
+  "Харааны бэрхшээлтэй хэрэглэгчид Windows үйлдлийн систем дээр `Windows + Ctrl + Enter` товчийг дарж суурилуулсан Narrator дэлгэц уншигчийг шууд асаах, эсвэл үнэгүй NVDA программыг суулган дэлгэц дээрх бүх текстийг дуугаар сонсох боломжтой."],
+ ["Интернэт (Internet)","globe",1,"Анхан шат",
+  "Интернэт нь дэлхий даяарх мэдээллийн сүлжээнд холбогдох, цахим үйлчилгээ авах, бусадтай харилцах гол хэрэгсэл юм. Вэб хөтөч (Google Chrome, Microsoft Edge) ашиглан вэбсайт руу нэвтрэх, мэдээлэл хайх, цахим шуудан (имэйл) ашиглах нь өнөөдрийн үндсэн хэрэгцээ болсон.",
+  "Google хайлтын систем дээр хэрэгтэй мэдээллээ оновчтой хайхдаа тодорхой түлхүүр үг ашиглана (Жишээ нь: 'E-Mongolia тэтгэмж шалгах заавар'). Мөн Gmail зэрэг цахим шуудан нээж албан бичиг, файл хавсарган илгээх нь гэрээсээ ажил, сургалтад хамрагдах боломжийг нээдэг.",
+  "Вэб хөтөч дээр үсэг жижиг харагдвал `Ctrl` товчийг дарангаа `+` (нэмэх) товчийг дарж хуудсыг томруулах, `-` (хасах) товчоор жижигрүүлэх боломжтой."],
+ ["Хиймэл оюун ухаан (Artificial Intelligence — AI)","bot",2,"Дунд шат",
+  "Хиймэл оюун ухаан (AI) гэдэг нь хүний оюун ухааны сэтгэх, суралцах, асуудал шийдвэрлэх чадварыг дуурайлган бүтээсэн ухаалаг программ хангамж юм. ChatGPT, Gemini зэрэг AI системүүд нь таны асуултад хариулж, текст бичиж, орчуулга хийж, мэдээллийг энгийн үгээр тайлбарлаж өгдөг.",
+  "Урт хэмжээний хууль, журам эсвэл хичээлийн текстийг AI руу хуулж хийгээд 'Энэ текстийг 5 өгүүлбэрт багтаан энгийн үгээр тайлбарлаж өгнө үү' гэж асуухад хэдхэн секундийн дотор ойлгомжтой хураангуй гаргаж өгнө. Мөн албан бичиг, анкет бөглөхөд туслуулж болно.",
+  "AI-ийн дуут горимыг ашигласнаар гараар бичих шаардлагагүйгээр зөвхөн ярьж асуултаа асуугаад, хариултыг нь дуу хоолойгоор сонсох боломжтой."],
+ ["Ухаалаг төхөөрөмж ба Туслах технологи (Assistive Technology)","accessibility",2,"Дунд шат",
+  "Туслах технологи гэдэг нь хөгжлийн бэрхшээлтэй иргэдийн бие даасан байдлыг нэмэгдүүлэх, орчинтойгоо харилцахад туслах зориулалттай техник болон программ хангамжийн шийдлүүдийг хэлнэ.",
+  "Ухаалаг утасны 'Accessibility' (Хүртээмж) цэс дотор дэлгэц дээрх зүйлсийг уншдаг TalkBack (Android) болон VoiceOver (iPhone), яриаг шууд текст болгон харуулдаг Live Transcribe, мөн орчны зүйлсийг камераар таньж хэлж өгдөг Seeing AI зэрэг үнэгүй аппликейшнууд байдаг.",
+  "Ухаалаг утасны тохиргооноос 'Дуут команд' (Hey Siri эсвэл Hey Google) функц асааснаар утсандаа хүрэлгүйгээр дуудлага хийх, сэрүүлэг тавих, цаг агаар асуух боломжтой."],
+ ["Кибер аюулгүй байдал (Cybersecurity)","shield",3,"Дунд шат",
+  "Кибер аюулгүй байдал нь таны хувийн мэдээлэл, нууц үг, цахим шуудан болон банкны дансыг цахим халдлага, луйвраас хамгаалах цогц арга хэмжээ юм.",
+  "Нууц үг зохиохдоо төрсөн он, утасны дугаар зэрэг амархан таагдах мэдээлэл бүү ашиглаарай. Үүний оронд том, жижиг үсэг, тоо, тусгай тэмдэгт орсон 8-аас дээш тэмдэгттэй нууц үг зохионо. Мөн сэжигтэй мессеж, үл таних линк дээр хэзээ ч бүү дар.",
+  "Хоёр шатлалт баталгаажуулалт (2FA) асааснаар хэн нэгэн таны нууц үгийг мэдсэн ч таны гар утсанд ирэх баталгаажуулах кодгүйгээр нэвтэрч чадахгүй."],
+ ["Сошиал медиа (Social Media)","msg",3,"Дунд шат",
+  "Сошиал медиа (Facebook, YouTube, Instagram) нь хүмүүсийг хооронд нь холбох, мэдээлэл солилцох, өөрийн дуу хоолой, бүтээлийг олон нийтэд түгээх цахим талбар юм.",
+  "YouTube сувгаар үнэ төлбөргүй хичээл, аудио ном, подкаст сонсож суралцах боломжтой бол Facebook группүүдээр дамжуулан ижил сонирхолтой хүмүүстэй танилцаж, гэрээсээ гар урлал, бүтээгдэхүүнээ борлуулах боломжтой.",
+  "Сошиал сүлжээнд зураг нийтлэхдээ 'Alt Text' (Зургийн тайлбар текст) бичиж оруулбал харааны бэрхшээлтэй хэрэглэгчид тухайн зураг дээр юу байгааг дэлгэц уншигчаар сонсох боломжтой болдог."],
+ ["Дижитал боловсрол (Digital Education)","grad",1,"Анхан шат",
+  "Дижитал боловсрол нь интернэт болон цахим хэрэгслүүдийг ашиглан орон зай, цаг хугацаанаас үл хамааран мэдлэг, ур чадвар эзэмших орчин үеийн сургалтын хэлбэр юм.",
+  "Coursera, Khan Academy, YouTube зэрэг олон улсын болон дотоодын цахим платформуудаас англи хэл, програмчлал, график дизайн, санхүүгийн мэдлэгийг бие даан суралцаж, цахим гэрчилгээ авах бүрэн боломжтой.",
+  "Сонсголын бэрхшээлтэй суралцагчид видео хичээл үзэхдээ тоглуулагчийн доод буланд байрлах 'CC' (Хадмал орчуулга) товчийг асааж, яриаг бичвэрээр уншиж суралцаарай."],
+ ["Дижитал санхүү (Digital Finance)","wallet",3,"Дунд шат",
+  "Дижитал санхүү гэдэг нь банкинд биеэр очихгүйгээр гар утасны аппликейшн болон интернэт банк ашиглан санхүүгийн бүх үйлчилгээг авах технологи юм.",
+  "Хаан Банк, Төрийн Банк, Голомт зэрэг банкны аппликейшн болон QPay ашиглан шилжүүлэг хийх, цахилгаан, утасны төлбөрөө төлөх, E-Barimt апп дээр НӨАТ-ын баримтаа уншуулж буцаан олголт авах боломжтой.",
+  "Банкны аппликейшн дээр хурууны хээ эсвэл царай таних (Face ID) нэвтрэлтийг идэвхжүүлснээр олон оронтой нууц үг байнга шивэх шаардлагагүй болж, хурдан бөгөөд аюулгүй ашиглана."],
+ ["Үүлэн тооцоолол (Cloud Computing)","cloud",4,"Дунд шат",
+  "Үүлэн тооцоолол нь таны зураг, дуу бичлэг, чухал бичиг баримтуудыг утас эсвэл компьютерын санах ойд бус, интернэт дэх тусгай хамгаалалттай серверт хадгалах технологи юм.",
+  "Google Drive, OneDrive, iCloud зэрэг үүлэн санд иргэний үнэмлэхийн хуулбар, эмнэлгийн бичиг, хичээлийн тэмдэглэлээ хадгалснаар таны гар утас эсвэл компьютер эвдэрсэн ч өөр төхөөрөмжөөс нэвтрээд бүх файлаа бүрэн бүтэн татаж авна.",
+  "Google Docs дээр 'Voice Typing' (Дуугаар бичих) хэрэгслийг асаагаад ярихад таны хэлсэн үгсийг автоматаар бичиг баримт болгон үүлэн санд хадгалдаг."],
+ ["Виртуал болон Өргөтгөсөн бодит байдал (VR / AR)","vr",2,"Дунд шат",
+  "Виртуал бодит байдал (VR) нь тусгай шилний тусламжтайгаар хэрэглэгчийг 3 хэмжээст хиймэл орчинд аваачдаг бол Өргөтгөсөн бодит байдал (AR) нь бодит орчин дээр дижитал дүрс, мэдээллийг давхарлан харуулдаг технологи юм.",
+  "Хөдөлгөөний бэрхшээлтэй иргэд VR технологийн тусламжтайгаар гэрээсээ дэлхийн алдартай музей, байгалийн үзэсгэлэнт газруудаар бодитоор аялж буй мэт үзэх, мөн сэргээн засах дасгал хөдөлгөөнийг тоглоомын хэлбэрээр сонирхолтой хийх боломжтой.",
+  "AR технологи бүхий гар утасны аппликейшнууд нь гадаад хэл дээрх хаяг, цэс рүү камер чиглүүлэхэд дэлгэц дээр шууд орчуулж харуулдаг тул өдөр тутамд маш тустай."],
+ ["Интернэт зүйлс (Internet of Things — IoT)","wifi",4,"Дунд шат",
+  "Интернэт зүйлс (IoT) гэдэг нь гэр ахуйн цахилгаан хэрэгсэл, гэрэл, цоож, хяналтын камер болон ухаалаг цаг зэрэг төхөөрөмжүүдийг интернэтэд холбож алсаас удирдах ухаалаг систем юм.",
+  "Ухаалаг залгуур, гэрэлтүүлэг болон ухаалаг чанга яригч (Smart Speaker) суурилуулснаар орноосоо босолгүйгээр зөвхөн дуу хоолойгоороо гэрлээ асааж унтраах, зурагтаа солих, өрөөний дулааныг тохируулах боломжтой.",
+  "Ухаалаг цаг (Smartwatch) нь зүрхний цохилт, нойр, хөдөлгөөнийг хянахаас гадна хэрэглэгч гэнэт унах эсвэл бие нь муудсан тохиолдолд яаралтай тусламж болон гэр бүлийнхэнд нь автоматаар дуудлага илгээдэг."],
+ ["Судалгаа ба Мэдлэг шалгах тест (Research & Interactive Tests)","trend",0,"Анхан шат",
+  "Энэхүү сүүлийн сэдэв нь таны сурсан мэдлэгийг бодит судалгааны тоо баримттай холбож, өөрийн эзэмшсэн чадварыг практик тестээр шалган баталгаажуулах хэсэг юм.",
+  "Та доор байрлах 'Судалгаа' хэсгээс Монгол Улс дахь хөгжлийн бэрхшээлтэй иргэдийн цахим оролцооны статистиктай танилцаж, улмаар 'Мэдлэг шалгах тестүүд' хэсэгт орж сэдэв тус бүрээр асуултад хариулан өөрийн түвшинг үнэлээрэй.",
+  "Тестийн асуулт бүр нь дуугаар уншуулах товчтой, гарын товчлуураар сонгох боломжтой бөгөөд хариулт бүрийн дараа зөв тайлбар гарч ирдэг тул дахин давтан суралцахад маш хялбар."]
+];
+COURSES.forEach(function(c,i){c.sum=LESSONS[i][4]+' Видео нь англи хэл дээр тул YouTube-ийн автомат орчуулгын хадмал (CC)-ыг асааж үзээрэй.'});
+/* [category, question, options, correctIndex, explanation] */
+var QUIZ=[
+ ['Компьютер','Харааны бэрхшээлтэй хэрэглэгчдэд дэлгэц дээрх текстийг дуугаар уншиж өгдөг программыг юу гэж нэрлэдэг вэ?',['Дэлгэц уншигч (Screen Reader)','Зураг засварлагч','Вирусны программ'],0,'Зөв! NVDA, JAWS, VoiceOver зэрэг дэлгэц уншигч программууд дэлгэц дээрх мэдээллийг дуу хоолой болгон уншдаг.'],
+ ['Интернэт','Вэб хөтөч дээр мэдээлэл хайхад хамгийн өргөн ашиглагддаг хайлтын систем аль нь вэ?',['Microsoft Word','Google Search','Adobe Photoshop'],1,'Зөв! Google Search нь дэлхий даяар хамгийн өргөн ашиглагддаг мэдээлэл хайлтын систем юм.'],
+ ['AI','ChatGPT зэрэг хиймэл оюун ухаанд өгч буй заавар, асуултыг юу гэж нэрлэдэг вэ?',['Промпт (Prompt)','Вирус','Кабель'],0,'Зөв! AI-д ойлгомжтой, тодорхой промпт (асуулт) өгөх тусам илүү оновчтой хариулт авдаг.'],
+ ['Кибер аюулгүй байдал','Таны банкны нууц үг болон нэг удаагийн кодыг утсаар эсвэл мессежээр асуувал яах ёстой вэ?',['Шууд хэлж өгөх','Хэзээ ч бусдад хэлэхгүй байх','Сошиал сүлжээнд бичих'],1,'Зөв! Банк болон төрийн байгууллага хэзээ ч таны нууц үг, нэг удаагийн кодыг асуудаггүй.'],
+ ['Сошиал медиа','Сошиал медиа хаягаа бусдад алдахаас сэргийлэх хамгийн сайн арга аль нь вэ?',['Амархан нууц үг тавих','Хоёр шатлалт баталгаажуулалт (2FA) асаах','Нууц үгээ бусдад хэлэх'],1,'Зөв! 2FA буюу хоёр шатлалт баталгаажуулалт нь таны бүртгэлийг давхар хамгаалдаг.'],
+ ['Дижитал боловсрол','Цахим боловсролын гол давуу тал юу вэ?',['Зөвхөн ангид сууж сурах','Хэзээ ч, хаанаас ч бие даан суралцах боломж','Зөвхөн цаасан ном унших'],1,'Зөв! Дижитал боловсрол нь орон зай, цаг хугацаанаас үл хамааран суралцах боломж олгодог.'],
+ ['Дижитал санхүү','Интернэт банк ашиглахдаа юуг хамгийн түрүүнд анхаарах вэ?',['Нийтийн үнэгүй Wi-Fi ашиглах','Зөвхөн албан ёсны аппликейшн, вэбсайтаар нэвтрэх','Нууц үгээ дэлгэц дээр хадгалах'],1,'Зөв! Хуурамч вэбсайтаас сэргийлж зөвхөн банкны албан ёсны апп, хаягийг ашиглах хэрэгтэй.'],
+ ['Үүлэн тооцоолол','Google Drive, iCloud зэрэг үүлэн технологийн гол үүрэг юу вэ?',['Компьютер цэвэрлэх','Файлуудыг интернэт орчинд хадгалж, хаанаас ч хандах','Дэлгэцийн гэрэл тохируулах'],1,'Зөв! Үүлэн санд хадгалсан файл таны утас, компьютер эвдэрсэн ч устахгүй хадгалагддаг.'],
+ ['VR / AR','Тусгай зориулалтын нүдний шил зүүж, хиймэл 3 хэмжээст орчинд орсон мэт мэдрэмж төрүүлдэг технологи аль нь вэ?',['Виртуал бодит байдал (VR)','Принтер','Скайнер'],0,'Зөв! VR (Virtual Reality) нь хэрэглэгчийг бүрэн дижитал орчинд аваачдаг технологи юм.'],
+ ['IoT','Ухаалаг гэрэл, дуу хоолойгоор ажилладаг туслах төхөөрөмжүүд аль технологид хамаарах вэ?',['Интернэт зүйлс (IoT)','Бичгийн машин','Тооны машин'],0,'Зөв! IoT буюу Интернэт зүйлс нь өдөр тутмын төхөөрөмжүүдийг интернэтээр холбож ухаалаг болгодог.'],
+ ['AI ба Хүртээмж','Дуу хоолойг текст болгон хувиргадаг (Speech-to-Text) AI технологи хэнд хамгийн их тустай вэ?',['Гараар бичихэд хүндрэлтэй болон сонсголын бэрхшээлтэй хүмүүст','Зөвхөн зураачдад','Хэнд ч хэрэггүй'],0,'Зөв! Энэ технологи нь яриаг шууд бичвэр болгож, харилцаа холбоог хялбарчилдаг.'],
+ ['Компьютер','Компьютер дээр хулгана ашиглахгүйгээр нэг товчлуураас нөгөө рүү шилжихэд аль товчийг дардаг вэ?',['Tab товч','Esc товч','Caps Lock'],0,'Зөв! Tab товчлуур нь вэбсайт болон программ доторх товчлуур, холбоосууд руу дараалан шилжихэд ашиглагддаг.']
+];
+var TESTS=[['Бүх сэдвийн холимог тест',null],[GROUPS[0],[0,1,5,11]],[GROUPS[1],[2,8,10]],[GROUPS[2],[3,4,6]],[GROUPS[3],[7,9]]];
+function strip(t){return t.replace(/^Зөв!\s*/,'')}
+
+var SEC=["Үндсэн ойлголт","Практик хэрэглээ ба Жишээ","Хүртээмжийн зөвлөмж"];
+function rich(t){return t.split("`").map(function(p,i){return i%2?h("kbd",{key:i,className:"kbd"},p):p})}
+function plain(t){return t.replace(/`/g,"")}
+function jump(id){var el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:document.documentElement.classList.contains("calm")?"auto":"smooth",block:"start"});var t=el.querySelector("h2");if(t){t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}}
+function Lessons(){
+ var a=useState(0),tab=a[0],setTab=a[1],b=useState({}),open=b[0],setOpen=b[1],c=useState(null),spk=c[0],setSpk=c[1];
+ var cur=useRef(null);
+ useEffect(function(){return function(){if(window.speechSynthesis)window.speechSynthesis.cancel()}},[]);
+ function say(k){
+  var ss=window.speechSynthesis;if(!ss)return;
+  if(cur.current===k){cur.current=null;ss.cancel();setSpk(null);return}
+  cur.current=k;ss.cancel();setSpk(k);
+  var L=LESSONS[k],parts=[L[0]];
+  for(var j=0;j<3;j++)parts.push(SEC[j]+". "+plain(L[4+j]));
+  parts.forEach(function(p,j){
+   var u=new SpeechSynthesisUtterance(p);u.lang="mn-MN";
+   var fin=function(){if(cur.current===k){cur.current=null;setSpk(null)}};
+   if(j===parts.length-1){u.onend=fin}
+   u.onerror=function(){if(cur.current===k)fin()};
+   ss.speak(u);
+  });
+ }
+ var list=LESSONS.map(function(t,k){return {t:t,k:k}}).filter(function(o){return tab===0||o.t[2]===tab});
+ return h("section",{id:"topics","aria-labelledby":"top-h",className:"mx-auto max-w-6xl px-4 py-16"},
+  h("h2",{id:"top-h","data-read":"1",className:"text-3xl md:text-4xl font-extrabold"},"Дижитал Ертөнцийн 12 үндсэн сэдэв"),
+  h("p",{"data-read":"1",className:"mt-3 text-xl max-w-3xl"},"Орчин үеийн дижитал ертөнцийн суурь мэдлэгээс эхлээд дэвшилтэт технологи хүртэлх бүх сэдвийг эндээс суралцаарай."),
+  h("div",{role:"group","aria-label":"Дижитал Ертөнцийн 12 үндсэн сэдэв",className:"mt-6 flex flex-wrap gap-3"},
+   ["Бүх хичээл"].concat(GROUPS).map(function(n,i){return h("button",{key:n,type:"button",className:"btn btn-b","aria-pressed":String(tab===i),onClick:function(){setTab(i)}},n)})),
+  h("ul",{className:"mt-8 grid gap-6 md:grid-cols-2 items-start list-none p-0"},
+   list.map(function(o){
+    var t=o.t,k=o.k,id="tg-"+k,isOpen=!!open[k],on=spk===k;
+    return h("li",{key:k,className:"card p-5 flex flex-col gap-3"},
+     h("div",{className:"flex items-center gap-3"},h("span",{className:"num flex items-center justify-center",style:{width:52,height:52,flex:"none"}},h(Icon,{name:t[1],size:28})),h("span",{className:"badge"},t[3])),
+     h("h3",{"data-read":"1",className:"text-xl font-bold"},(k+1)+". "+t[0]),
+     h("div",{className:"flex flex-wrap gap-3"},
+      h("button",{type:"button",className:"btn btn-b","aria-expanded":String(isOpen),"aria-controls":id,onClick:function(){var n=Object.assign({},open);n[k]=!isOpen;setOpen(n)}},h(Icon,{name:"file"}),"Дэлгэрэнгүй унших"),
+      h("button",{type:"button",className:"btn btn-b","aria-pressed":String(on),onClick:function(){say(k)}},h(Icon,{name:on?"stop":"volume"}),on?"Уншихаа зогсоох":"Энэ хичээлийг сонсох"),
+      h("a",{className:"btn btn-y",href:"https://www.youtube.com/watch?v="+VIDEO_IDS[k],target:"_blank",rel:"noopener noreferrer"},h(Icon,{name:"ext"}),"YouTube хичээл үзэх")),
+     h("div",{id:id,hidden:!isOpen,className:"p-4 rounded-xl",style:{borderLeft:"8px solid var(--yel2)"}},
+      [4,5,6].map(function(j,s){return h("div",{key:j,className:s?"mt-5":""},
+       h("h4",{"data-read":isOpen?"1":undefined,className:"text-lg font-extrabold"},SEC[s]),
+       h("p",{"data-read":isOpen?"1":undefined,className:"mt-1 text-lg"},rich(t[j])))})),
+     k===11&&h("div",{className:"flex flex-wrap gap-3"},
+      h("button",{type:"button",className:"btn btn-y",onClick:function(){jump("research")}},"Судалгааны хэсэг рүү очих"),
+      h("button",{type:"button",className:"btn btn-y",onClick:function(){jump("quiz")}},"Мэдлэг шалгах тест эхлүүлэх")))
+   })));
+}
+
+var RD=[
+ {name:"ХӨГЖЛИЙН БЭРХШЭЭЛТЭЙ ИРГЭДИЙН ТОО",
+  stats:[["111,200 иргэн","Монгол Улсад бүртгэлтэй хөгжлийн бэрхшээлтэй иргэдийн тоо (Гэр бүл, хөдөлмөр, нийгмийн хамгааллын яам, 2025 оны 5-р сар).","users"],
+   ["1.3 тэрбум (Дэлхийд)","Дэлхийн хэмжээнд 6 хүн тутмын 1 нь буюу ойролцоогоор 16 хувь нь ямар нэгэн хэлбэрийн хөгжлийн бэрхшээлтэй амьдарч байна (Дэлхийн эрүүл мэндийн байгууллага).","globe"]],
+  insight:"Биеэр очиж үйлчилгээ авахад саад бэрхшээл тулгардаг иргэдэд цахим сургалт, интернэт үйлчилгээ нь хамгийн чухал гүүр болдог."},
+ {name:"ХӨДӨЛМӨР ЭРХЛЭЛТ БА ЦАХИМ БОЛОМЖ",
+  stats:[["15,300 иргэн","Хөдөлмөр эрхэлж буй хөгжлийн бэрхшээлтэй иргэдийн тоо (Гэр бүл, хөдөлмөр, нийгмийн хамгааллын яам, 2025 оны 5-р сар).","trend"],
+   ["≈ 14%","Бүртгэлтэй 111,200 иргэний 15,300 нь хөдөлмөр эрхэлж байгаа нь ойролцоогоор 14 хувь болно (дээрх хоёр тооноос бодсон).","home"]],
+  bars:[["Хөдөлмөр эрхэлж буй иргэдийн ойролцоо хувь: 14%",14]],
+  insight:"Компьютер, интернэт, график дизайн, контент бүтээх болон AI хэрэгслүүдийг эзэмшсэнээр биеийн байдал, байршлаас үл хамааран гэрээсээ онлайн ажил хийх, цахим бизнес эрхлэх боломж нэмэгддэг."},
+ {name:"ЦАХИМ ХҮРТЭЭМЖ БА WCAG СТАНДАРТ",
+  points:[["Харааны бэрхшээлтэй иргэд","Тэдний дийлэнх нь дэлгэц уншигч (NVDA, VoiceOver) ашигладаг боловч зурагт тайлбар (Alt-text) дутуу, гарын товчлуураар удирдах боломжгүй вэбсайтуудаас болж мэдээлэл авч чаддаггүй.","accessibility"],
+   ["Сонсголын бэрхшээлтэй иргэдийн мэдээллийн хэрэгцээ","Видео контент болон онлайн хичээлүүдэд хадмал орчуулга (CC), бичвэр хураангуй байхгүй үед мэдээллийн ихээхэн хэсгийг алддаг.","file"],
+   ["Олон улсын WCAG 2.1 стандарт","WCAG 2.1 нь вэбсайтыг харааны, сонсголын болон хөдөлгөөний бэрхшээлтэй хүмүүст ойлгомжтой, ашиглахад хялбар байлгах хамгийн өргөн хэрэглэгддэг олон улсын шалгуур юм.","shield"]],
+  tname:"Харьцуулсан хүснэгт",
+  thead:["Шалгуур үзүүлэлт","Энгийн вэбсайт (Хүртээмжгүй)","Дижитал Ертөнц (WCAG 2.1 Хүртээмжтэй)"],
+  rows:[["Харааны бэрхшээлтэй хэрэглэгч","Зураг, товчлуур уншигддаггүй","Дэлгэц уншигч + Дуугаар унших (TTS) товчтой"],
+   ["Сонсголын бэрхшээлтэй хэрэглэгч","Зөвхөн дуутай видео, тайлбаргүй","Хадмал орчуулга + Бүрэн бичвэр хичээлтэй"],
+   ["Хөдөлгөөний бэрхшээлтэй хэрэглэгч","Зөвхөн хулганаар дарах жижиг цэс","Гарны (Tab/Enter) бүрэн удирдлага + Том товч"],
+   ["Харааны сулрал ба Ахмад настан","Жижиг үсэг, бүдэг өнгөний ялгарал","Үсэг томруулах 3 горим + Өндөр ялгарал (Шар/Хөх)"]]},
+ {name:"AI БА ТУСЛАХ ТЕХНОЛОГИЙН ҮР НӨЛӨӨ",
+  points:[["Мэдээлэл боловсруулах хурд","AI-д суурилсан дуу хоолой таних (Speech-to-Text) болон текст хураангуйлагч хэрэгслүүд нь гараар бичих, уншихад хүндрэлтэй хэрэглэгчдэд мэдээлэл авах, бичих ажлыг хөнгөвчилдөг.","bot"],
+   ["Цахим аюулгүй байдлын эрсдэл","Цахим орчинд шинээр нэвтэрч буй хэрэглэгчид хуурамч линк, цахим залилангийн талаар анхан шатны мэдлэг дутмагаас эрсдэлд орох нь элбэг тул кибер аюулгүй байдлын боловсрол нэн чухал.","shield"],
+   ["Насан туршийн бие даасан боловсрол","Дижитал боловсролын хүртээмжтэй платформууд нь сургалтын зардлыг бууруулж, хөгжлийн бэрхшээлтэй иргэдэд өөрийн хурдаар суралцах боломж олгодог.","grad"]]}
+];
+var RSUB="Монгол Улс дахь хөгжлийн бэрхшээлтэй иргэдийн хүн ам зүй, хөдөлмөр эрхлэлт болон цахим хүртээмжийн нарийвчилсан судалгааны тоон үзүүлэлтүүд (Эх сурвалж: Гэр бүл, хөдөлмөр, нийгмийн хамгааллын яам, 2025; Дэлхийн эрүүл мэндийн байгууллага).";
+function resText(r){
+ var t=[r.name];
+ (r.stats||[]).forEach(function(s){t.push(s[0]+". "+s[1])});
+ (r.stack||[]).forEach(function(g){t.push(g.map(function(x){return x[0]}).join(", "))});
+ (r.bars||[]).forEach(function(b){t.push(b[0])});
+ if(r.insight)t.push(r.insight);
+ (r.points||[]).forEach(function(p){t.push(p[0]+". "+p[1])});
+ if(r.rows){t.push(r.tname);r.rows.forEach(function(row){t.push(row.map(function(c,i){return r.thead[i]+": "+c}).join(". "))})}
+ return t;
+}
+function Research(){
+ var a=useState(0),tab=a[0],setTab=a[1],b=useState(false),spk=b[0],setSpk=b[1];
+ var cur=useRef(false),refs=useRef([]);
+ useEffect(function(){return function(){if(window.speechSynthesis)window.speechSynthesis.cancel()}},[]);
+ function stop(){var ss=window.speechSynthesis;cur.current=false;if(ss)ss.cancel();setSpk(false)}
+ function say(){
+  var ss=window.speechSynthesis;if(!ss)return;
+  if(cur.current){stop();return}
+  cur.current=true;setSpk(true);ss.cancel();
+  var parts=[RD[tab].name].concat(resText(RD[tab]).slice(1));
+  parts.forEach(function(p,j){var u=new SpeechSynthesisUtterance(p);u.lang="mn-MN";
+   var fin=function(){if(cur.current){cur.current=false;setSpk(false)}};
+   if(j===parts.length-1)u.onend=fin;u.onerror=fin;ss.speak(u)});
+ }
+ function pick(i){if(cur.current)stop();setTab(i);if(refs.current[i])refs.current[i].focus()}
+ function onKey(e,i){var n=RD.length,t=null;
+  if(e.key==="ArrowRight"||e.key==="ArrowDown")t=(i+1)%n;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")t=(i+n-1)%n;else if(e.key==="Home")t=0;else if(e.key==="End")t=n-1;
+  if(t!==null){e.preventDefault();pick(t)}}
+ var r=RD[tab];
+ function card(s,i){return h("li",{key:i,className:"card p-6"},
+  h("div",{style:{color:"var(--brown2)"}},h(Icon,{name:s[2],size:30})),
+  h("p",{className:"text-3xl md:text-4xl font-extrabold mt-2",style:{color:"var(--ink)",overflowWrap:"anywhere"}},s[0]),
+  h("p",{className:"mt-3 text-lg"},s[1]))}
+ function seg(x,i){return h("div",{key:i,style:{width:x[1]+"%",background:i?"var(--navy)":"var(--yel)",color:i?"var(--on-dark)":"var(--navy)",padding:"10px 12px",fontWeight:700,fontSize:".95rem",lineHeight:1.3,border:"2px solid var(--brown2)",boxSizing:"border-box"}},x[0])}
+ return h("section",{id:"research","aria-labelledby":"res-h",className:"hero"},
+  h("div",{className:"mx-auto max-w-6xl px-4 py-16"},
+   h("h2",{id:"res-h","data-read":"1",className:"text-3xl md:text-4xl font-extrabold"},"Судалгаа ба Цахим хүртээмжийн дата мэдээлэл"),
+   h("p",{"data-read":"1",className:"mt-3 text-xl max-w-4xl"},RSUB),
+   h("div",{role:"tablist","aria-label":"Судалгаа ба Цахим хүртээмжийн дата мэдээлэл",className:"mt-6 flex flex-wrap gap-3"},
+    RD.map(function(t,i){return h("button",{key:i,ref:function(el){refs.current[i]=el},type:"button",role:"tab",id:"rt-"+i,"aria-selected":String(tab===i),"aria-controls":"rp","aria-pressed":String(tab===i),tabIndex:tab===i?0:-1,className:"btn btn-o",onClick:function(){pick(i)},onKeyDown:function(e){onKey(e,i)}},t.name)})),
+   h("div",{className:"mt-5"},h("button",{type:"button",className:"btn btn-y","aria-pressed":String(spk),onClick:say},h(Icon,{name:spk?"stop":"volume"}),spk?"Уншихаа зогсоох":"Судалгааны мэдээллийг сонсох")),
+   h("div",{id:"rp",role:"tabpanel","aria-labelledby":"rt-"+tab,tabIndex:0,className:"mt-6"},
+    r.stats&&h("ul",{className:"grid gap-6 list-none p-0 "+(r.stats.length===4?"md:grid-cols-2 lg:grid-cols-4":"md:grid-cols-3")},r.stats.map(card)),
+    r.stack&&h("div",{className:"card p-6 mt-6"},r.stack.map(function(g,gi){return h("div",{key:gi,className:gi?"mt-4":"",style:{display:"flex",borderRadius:12,overflow:"hidden"},role:"img","aria-label":g.map(function(x){return x[0]}).join(", ")},g.map(seg))})),
+    r.bars&&h("div",{className:"card p-6 mt-6"},r.bars.map(function(x,i){return h("div",{key:i,className:i?"mt-6":""},
+     h("p",{className:"font-bold text-lg"},x[0]),
+     h("div",{role:"progressbar","aria-label":x[0],"aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":x[1],style:{height:28,borderRadius:99,border:"3px solid var(--brown2)",overflow:"hidden",marginTop:8}},
+      h("div",{style:{width:x[1]+"%",height:"100%",background:i?"var(--yel)":"var(--brown2)"}})))})),
+    r.insight&&h("p",{className:"card p-6 mt-6 text-xl font-bold",style:{borderLeft:"12px solid var(--yel)"}},r.insight),
+    r.points&&h("ul",{className:"grid gap-6 list-none p-0 md:grid-cols-3"},r.points.map(function(p,i){return h("li",{key:i,className:"card p-6"},
+     h("div",{style:{color:"var(--brown2)"}},h(Icon,{name:p[2],size:30})),
+     h("h3",{className:"text-2xl font-extrabold mt-2"},p[0]),
+     h("p",{className:"mt-3 text-lg"},p[1]))})),
+    r.rows&&h("div",{className:"card p-6 mt-6"},
+     h("h3",{className:"text-2xl font-extrabold"},r.tname),
+     h("div",{className:"mt-4",style:{overflowX:"auto"}},
+      h("table",{style:{width:"100%",borderCollapse:"collapse",minWidth:620}},
+       h("thead",null,h("tr",null,r.thead.map(function(c,i){return h("th",{key:i,scope:"col",style:{textAlign:"left",padding:"12px",border:"2px solid var(--brown2)",background:i===2?"var(--yel)":"var(--navy)",color:i===2?"var(--navy)":"var(--on-dark)"}},c)}))),
+       h("tbody",null,r.rows.map(function(row,ri){return h("tr",{key:ri},row.map(function(c,ci){return ci?h("td",{key:ci,style:{padding:"12px",border:"2px solid var(--brown2)",fontWeight:ci===2?700:400}},c):h("th",{key:ci,scope:"row",style:{textAlign:"left",padding:"12px",border:"2px solid var(--brown2)"}},c)}))})))))
+   )));
+}
+
+function Quiz(){
+ var a=useState(0),tab=a[0],setTab=a[1],b=useState(0),i=b[0],setI=b[1],c=useState(null),pick=c[0],setPick=c[1],d=useState(0),score=d[0],setScore=d[1],e=useState(false),done=e[0],setDone=e[1];
+ var nextRef=useRef(null),resRef=useRef(null);
+ var ids=TESTS[tab][1]||QUIZ.map(function(_,k){return k});
+ var q=QUIZ[ids[i]];
+ function reset(t){setTab(t);setI(0);setPick(null);setScore(0);setDone(false)}
+ function choose(k){if(pick!==null)return;setPick(k);if(k===q[3])setScore(score+1)}
+ function next(){if(i+1>=ids.length)setDone(true);else{setI(i+1);setPick(null)}}
+ useEffect(function(){if(pick!==null&&nextRef.current)nextRef.current.focus()},[pick]);
+ useEffect(function(){if(done&&resRef.current)resRef.current.focus()},[done]);
+ function onKey(ev){if(done||pick!==null)return;var n=parseInt(ev.key,10);if(n>=1&&n<=q[2].length&&ev.target.tagName!=='INPUT')choose(n-1)}
+ var ok=pick!==null&&pick===q[3];
+ return h('section',{id:'quiz','aria-labelledby':'quiz-h',className:'mx-auto max-w-6xl px-4 py-16',onKeyDown:onKey},
+  h('h2',{id:'quiz-h','data-read':'1',className:'text-3xl md:text-4xl font-extrabold'},'Мэдлэг шалгах интерактив тестүүд'),
+  h('p',{'data-read':'1',className:'mt-3 text-xl max-w-3xl'},'Сэдэв тус бүрээр тест бөглөж, өөрийн мэдлэгээ бататгаарай. Асуулт бүр зөв хариултын тайлбартай.'),
+  h('div',{role:'group','aria-label':'Мэдлэг шалгах интерактив тестүүд',className:'mt-6 flex flex-wrap gap-3'},
+   TESTS.map(function(t,k){return h('button',{key:k,type:'button',className:'btn btn-b','aria-pressed':String(tab===k),onClick:function(){reset(k)}},t[0])})),
+  h('div',{className:'card p-6 mt-8'},
+   done?h('div',{role:'status'},
+    h('p',{ref:resRef,tabIndex:-1,className:'text-5xl font-extrabold','data-read':'1'},score+' / '+ids.length),
+    h('p',{className:'mt-2 text-lg font-bold'},'Үр дүн'),
+    h('button',{type:'button',className:'btn btn-y mt-6',onClick:function(){reset(tab)}},h(Icon,{name:'redo'}),'Дахин эхлэх'))
+   :h('div',null,
+    h('div',{className:'flex flex-wrap items-center gap-3'},h('span',{className:'badge'},(i+1)+' / '+ids.length),h('span',{className:'badge'},q[0])),
+    h('h3',{'data-read':'1',className:'mt-4 text-2xl font-bold'},q[1]),
+    h('ul',{className:'mt-5 grid gap-3 list-none p-0'},
+     q[2].map(function(o,k){
+      var right=pick!==null&&k===q[3],wrong=pick===k&&k!==q[3];
+      return h('li',{key:k},h('button',{type:'button',disabled:pick!==null,'aria-disabled':pick!==null,className:'btn btn-b w-full text-lg',style:{justifyContent:'flex-start',textAlign:'left',minHeight:56,opacity:1,background:right?'var(--yel)':undefined,color:right?'var(--navy)':undefined,borderStyle:wrong?'dashed':undefined},onClick:function(){choose(k)}},
+       right&&h(Icon,{name:'check'}),wrong&&h(Icon,{name:'x'}),(k+1)+'. '+o))})),
+    h('div',{role:'status','aria-live':'polite',className:'mt-5'},
+     pick!==null&&h('p',{className:'text-lg p-4 rounded-xl',style:{borderLeft:'8px solid var(--yel2)'},'data-read':'1'},ok?q[4]:'Буруу. '+q[2][q[3]]+' — '+strip(q[4]))),
+    pick!==null&&h('button',{ref:nextRef,type:'button',className:'btn btn-y mt-5',onClick:next},i+1>=ids.length?'Үр дүн':'Дараагийн асуулт',h(Icon,{name:'arrow'})))
+  ));
+}
+
+
+function Spark(p){var d=p.d,w=120,hh=40,m=Math.max.apply(null,d),path=d.map(function(v,i){return (i?'L':'M')+(i*w/(d.length-1)).toFixed(1)+' '+(hh-v/m*(hh-6)-3).toFixed(1)}).join(' ');
+ return h('svg',{viewBox:'0 0 '+w+' '+hh,width:'100%',height:44,preserveAspectRatio:'none','aria-hidden':'true',focusable:'false'},h('path',{d:path+' L'+w+' '+hh+' L0 '+hh+' Z',fill:p.c,opacity:.18}),h('path',{d:path,fill:'none',stroke:p.c,strokeWidth:2.5,strokeLinecap:'round',vectorEffect:'non-scaling-stroke'}))}
+function Side(p){
+ var N=[['Нүүр','home','home'],['12 үндсэн сэдэв','topics','monitor'],['Ашиглах заавар','guide','file'],['Видео хичээлүүд','videos','play'],['Судалгаа','research','trend'],['Мэдлэг шалгах тестүүд','quiz','grad']];
+ return h('aside',{className:'side'},
+  h('div',{className:'brand'},h('span',{className:'logo'},h(Icon,{name:'globe',size:26})),h('span',null,h('b',{className:'block text-lg'},'Дижитал Ертөнц'),h('small',null,'Хүн бүрд хүртээмжтэй'))),
+  h('nav',{'aria-label':'Үндсэн цэс'},h('ul',{className:'snav list-none p-0 m-0'},N.map(function(n){
+   return h('li',{key:n[1]},h('a',{href:'#'+n[1],'aria-current':p.act===n[1]?'true':undefined,onClick:function(e){e.preventDefault();p.go(n[1])}},h(Icon,{name:n[2],size:22}),n[0]))}))),
+  h('div',{className:'sidepromo'},h('p',{className:'font-bold'},'Хичээлээ эхлээрэй'),h('p',{className:'text-sm mt-1'},'Анхан шатнаас эхэлж, өөрийн хурдаар суралцаарай.'),h('button',{type:'button',className:'btn btn-y mt-3',onClick:function(){p.go('videos')}},'Хичээл үзэх')))
+}
+function Dash(p){
+ var nL=LESSONS.length,lv=['Анхан шат','Дунд шат'].map(function(l){return LESSONS.filter(function(t){return t[3]===l}).length});
+ var gc=GROUPS.map(function(g,i){return LESSONS.filter(function(t){return t[2]===i+1}).length}),gm=Math.max.apply(null,gc);
+ var C=2*Math.PI*40,a1=lv[0]/nL*C;
+ var stats=[['st1','monitor',String(nL),'Үндсэн сэдэв','#A78BFA',[3,4,4,6,5,8,9,11,12]],['st2','play',String(COURSES.length),'Видео хичээл','#60A5FA',[2,3,3,5,6,6,9,10,12]],['st3','grad',String(QUIZ.length),'Тестийн асуулт','#4ADE80',[4,5,4,7,8,8,10,11,13]],['st4','users','111,200','Бүртгэлтэй иргэн (ХБИ)','#FB7185',[5,5,6,6,8,7,10,11,12]]];
+ var top=LESSONS.map(function(t,k){return {t:t,k:k}}).filter(function(o){return o.t[3]==='Анхан шат'}).slice(0,3);
+ return h('section',{className:'dash','aria-label':'Нэгдсэн тойм'},
+  h('ul',{className:'stats list-none p-0 m-0'},stats.map(function(x){return h('li',{key:x[0],className:'stat '+x[0]},
+   h('span',{className:'ic'},h(Icon,{name:x[1],size:24})),h('span',{className:'v'},x[2]),h('span',null,x[3]),h(Spark,{d:x[5],c:x[4]}))})),
+  h('div',{className:'row2'},
+   h('div',{className:'card panel'},h('h2',{className:'text-xl font-bold flex items-center gap-2'},h(Icon,{name:'trend',size:24}),'Сэдвийн ангилал'),h('p',{className:'muted mt-1'},'Бүлэг бүрт хамаарах сэдвийн тоо'),
+    h('ul',{className:'list-none p-0 mt-4 grid gap-4'},GROUPS.map(function(g,i){return h('li',{key:g},h('div',{className:'flex justify-between gap-3'},h('span',null,g),h('b',null,gc[i])),h('div',{className:'meter mt-1',role:'presentation'},h('i',{style:{width:(gc[i]/gm*100)+'%'}})))}))),
+   h('div',{className:'card panel'},h('h2',{className:'text-xl font-bold'},'Түвшний харьцаа'),h('p',{className:'muted mt-1'},'Анхан ба дунд шатны сэдэв'),
+    h('div',{className:'flex items-center gap-5 mt-4 flex-wrap'},
+     h('svg',{viewBox:'0 0 100 100',width:130,height:130,role:'img','aria-label':'Анхан шат '+lv[0]+', Дунд шат '+lv[1]},
+      h('circle',{cx:50,cy:50,r:40,fill:'none',stroke:'#7C3AED',strokeWidth:14}),
+      h('circle',{cx:50,cy:50,r:40,fill:'none',stroke:'#38BDF8',strokeWidth:14,strokeDasharray:a1+' '+C,transform:'rotate(-90 50 50)'}),
+      h('text',{x:50,y:56,textAnchor:'middle',fontSize:20,fontWeight:800,fill:'currentColor'},nL)),
+     h('ul',{className:'list-none p-0 grid gap-2'},[['Анхан шат',lv[0],'#38BDF8'],['Дунд шат',lv[1],'#7C3AED']].map(function(l){return h('li',{key:l[0],className:'flex items-center gap-2'},h('span',{'aria-hidden':'true',style:{width:12,height:12,borderRadius:99,background:l[2]}}),l[0]+': ',h('b',null,l[1]))}))))),
+  h('div',{className:'row2 row3'},
+   h('div',{className:'card panel'},h('div',{className:'flex items-center justify-between gap-3'},h('h2',{className:'text-xl font-bold'},'Эхлэх хичээлүүд'),h('button',{type:'button',className:'btn btn-b',onClick:function(){p.go('topics')}},'Бүгдийг үзэх')),
+    h('ul',{className:'list-none p-0 mt-4 grid gap-3'},top.map(function(o,i){return h('li',{key:o.k,className:'toprow'},h('span',{className:'num flex items-center justify-center',style:{width:44,height:44,flex:'none'}},h(Icon,{name:o.t[1],size:22})),h('span',{className:'grow font-semibold'},o.t[0]),h('span',{className:'badge'},'#'+(i+1)))}))),
+   h('div',{className:'card panel promo'},h('h2',{className:'text-2xl font-extrabold'},'Суралцаж эхэлцгээе!'),h('p',{className:'mt-2 text-lg'},'Видео хичээл үзээд, мэдлэгээ тестээр шалгаарай.'),h('button',{type:'button',className:'btn btn-y mt-4',onClick:function(){p.go('videos')}},'Үргэлжлүүлэх')))
+ );
+}
+function App(){
+ var s1=useState(100),size=s1[0],setSize=s1[1];
+ var s2=useState(function(){try{var t=localStorage.getItem('dw-theme');return t==='white'||t==='cream'?t:'yel'}catch(e){return 'yel'}}),theme=s2[0],setTheme=s2[1],hcs=useState(function(){try{return localStorage.getItem('dw-hc')==='1'}catch(e){return false}}),hc=hcs[0],setHc=hcs[1];
+ var s3=useState(false),calm=s3[0],setCalm=s3[1];
+ var s4=useState(false),speaking=s4[0],setSpeaking=s4[1];
+ var s5=useState('Бүх хичээл'),tab=s5[0],setTab=s5[1];
+ var s6=useState({}),open=s6[0],setOpen=s6[1];
+ var s7=useState(null),modal=s7[0],setModal=s7[1];
+ var closeRef=useRef(null);
+ var s8=useState('home'),act=s8[0],setAct=s8[1];
+ useEffect(function(){function f(){var c='home';['home','topics','guide','videos','research','quiz'].forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=160)c=i});setAct(c)}f();window.addEventListener('scroll',f,{passive:true});return function(){window.removeEventListener('scroll',f)}},[]);
+
+ useEffect(function(){document.documentElement.style.fontSize=size+'%'},[size]);
+ useEffect(function(){var c=document.documentElement.classList;c.remove('th-white','th-cream');if(theme!=='yel')c.add('th-'+theme);try{localStorage.setItem('dw-theme',theme)}catch(e){}},[theme]);
+ useEffect(function(){document.documentElement.classList.toggle('hc',hc);try{localStorage.setItem('dw-hc',hc?'1':'0')}catch(e){}},[hc]);
+ useEffect(function(){document.documentElement.classList.toggle('calm',calm)},[calm]);
+ useEffect(function(){
+  if(!modal)return;
+  if(closeRef.current)closeRef.current.focus();
+  function k(e){if(e.key==='Escape')setModal(null)}
+  document.addEventListener('keydown',k);return function(){document.removeEventListener('keydown',k)};
+ },[modal]);
+ useEffect(function(){return function(){if(window.speechSynthesis)window.speechSynthesis.cancel()}},[]);
+
+ function go(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  var t=el.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+ }
+ function toggleSpeak(){
+  var ss=window.speechSynthesis;if(!ss)return;
+  if(speaking||ss.speaking){ss.cancel();setSpeaking(false);return}
+  var nodes=document.querySelectorAll('[data-read]'),i=0;
+  setSpeaking(true);
+  function next(){
+   if(i>=nodes.length){setSpeaking(false);return}
+   var u=new SpeechSynthesisUtterance(nodes[i++].innerText);u.lang='mn-MN';
+   u.onend=next;u.onerror=function(){setSpeaking(false)};ss.speak(u);
+  }
+  next();
+ }
+ function play(c){
+  if(c.videoId&&EMBED){setModal(c)}
+  else window.open(c.videoId?'https://www.youtube.com/watch?v='+c.videoId:'https://www.youtube.com/results?search_query='+encodeURIComponent(c.title),'_blank','noopener');
+ }
+
+ var shown=COURSES.filter(function(c){return tab==='Бүх хичээл'||c.cat===tab});
+
+ return h('div',{className:'shell'},h(Side,{act:act,go:go}),h('div',{className:'content'},
+  /* 1. Accessibility toolbar */
+  h('div',{className:'bar sticky top-0 z-40',role:'region','aria-label':'Хүртээмжийн тохиргоо:'},
+   h('div',{className:'mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center gap-3'},
+    h('span',{className:'font-bold flex items-center gap-2 mr-2'},h(Icon,{name:'accessibility',size:24}),'Хүртээмжийн тохиргоо:'),
+    h('div',{role:'group','aria-label':'Үсгийн хэмжээ',className:'flex flex-wrap gap-2'},
+     SIZES.map(function(s){return h('button',{key:s[0],type:'button',className:'btn btn-o','aria-pressed':String(size===s[1]),onClick:function(){setSize(s[1])}},s[0])})),
+    h('div',{role:'group','aria-label':'Өнгөний горим',className:'tgroup'},h(Icon,{name:'contrast'}),[['yel','Хар + шар'],['white','Хар + цагаан'],['cream','Цайвар цөцгий']].map(function(t){return h('button',{key:t[0],type:'button',className:'btn btn-o','aria-pressed':String(theme===t[0]),onClick:function(){setTheme(t[0])}},t[1])})),
+    h('button',{type:'button',className:'btn btn-o','aria-pressed':String(hc),onClick:function(){setHc(!hc)}},h(Icon,{name:'contrast'}),'Өндөр ялгарал'),
+    h('button',{type:'button',className:'btn btn-o','aria-pressed':String(speaking),onClick:toggleSpeak},h(Icon,{name:speaking?'stop':'volume'}),speaking?'Уншихаа зогсоох':'Хуудсыг сонсох'),
+    h('button',{type:'button',className:'btn btn-o','aria-pressed':String(calm),onClick:function(){setCalm(!calm)}},h(Icon,{name:'pause'}),'Хөдөлгөөн зогсоох')
+   )
+  ),
+
+  /* 2. Hero */
+  h('header',{id:'home',className:'hero'},
+   h('div',{className:'mx-auto max-w-6xl px-4 pt-6 pb-16'},
+    h('p',{className:'eyebrow'},'Тавтай морилно уу'),
+    h('h1',{'data-read':'1',className:'mt-3 text-4xl md:text-5xl font-extrabold leading-tight max-w-4xl'},'Дижитал Ертөнц — ',h('span',{className:'heading-accent'},'Хүн бүрд хүртээмжтэй технологийн хөтөч')),
+    h('p',{'data-read':'1',className:'mt-6 text-xl md:text-2xl max-w-3xl'},'Хөгжлийн бэрхшээлтэй иргэдэд зориулсан компьютер, интернэт болон хиймэл оюун ухааныг (AI) бие даан сурах хялбар, хүртээмжтэй платформ.'),
+    h('div',{className:'mt-8 flex flex-wrap gap-4'},
+     h('button',{type:'button',className:'btn btn-y text-lg',onClick:function(){go('videos')}},h(Icon,{name:'play'}),'Хичээл үзэж эхлэх'),
+     h('button',{type:'button',className:'btn btn-o text-lg',onClick:function(){go('guide')}},h(Icon,{name:'file'}),'Ашиглах заавар унших')
+    )
+   )
+  ),
+
+  h('main',null,
+   h(Dash,{go:go}),
+   h(Lessons),
+   /* 3A. Guide */
+   h('section',{id:'guide','aria-labelledby':'guide-h',className:'mx-auto max-w-6xl px-4 py-16'},
+    h('h2',{id:'guide-h','data-read':'1',className:'text-3xl md:text-4xl font-extrabold'},'Вэбсайтыг хэрхэн ашиглах вэ?'),
+    h('p',{'data-read':'1',className:'mt-3 text-lg max-w-3xl muted'},'Гурван энгийн алхмаар өөрт тохирсон харах горимоо тохируулж, хичээлээ сонгоод суралцаж эхлээрэй.'),
+    h('ol',{className:'mt-8 grid gap-6 md:grid-cols-3 list-none p-0'},
+     STEPS.map(function(s,i){return h('li',{key:i,className:'card p-6'},
+      h('h3',{'data-read':'1',className:'text-xl font-bold'},s[0]),
+      h('p',{'data-read':'1',className:'mt-3 text-lg'},s[1]))}))
+   ),
+
+   /* 4. Videos */
+   h('section',{id:'videos','aria-labelledby':'vid-h',className:'mx-auto max-w-6xl px-4 pb-16'},
+    h('h2',{id:'vid-h','data-read':'1',className:'text-3xl md:text-4xl font-extrabold'},'Видео хичээлүүд'),
+    h('p',{'data-read':'1',className:'mt-3 text-lg max-w-3xl muted'},'12 видео хичээлийг түвшнээр нь шүүж үзнэ үү. Хичээл бүрт бичвэр тайлбар болон YouTube холбоос байгаа.'),
+    h('div',{role:'group','aria-label':'Видео хичээлүүд',className:'mt-6 flex flex-wrap gap-3'},
+     TABS.map(function(t){return h('button',{key:t,type:'button',className:'btn btn-b','aria-pressed':String(tab===t),onClick:function(){setTab(t)}},t)})),
+    h('ul',{className:'mt-8 grid gap-6 md:grid-cols-2 list-none p-0'},
+     shown.map(function(c){
+      var isOpen=!!open[c.id];
+      return h('li',{key:c.id,className:'card p-5 flex flex-col gap-4'},
+       h('button',{type:'button',className:'thumb','aria-label':c.title,onClick:function(){play(c)}},h('span',{className:'pl'},h(Icon,{name:'play',size:34}))),
+       h('div',{className:'flex flex-wrap gap-2'},h('span',{className:'badge'},c.cat),h('span',{className:'badge'},c.level)),
+       h('h3',{'data-read':'1',className:'text-xl font-bold'},c.title),
+       h('div',{className:'flex flex-wrap gap-3'},
+        h('button',{type:'button',className:'btn btn-b','aria-expanded':String(isOpen),'aria-controls':'sum-'+c.id,onClick:function(){var o=Object.assign({},open);o[c.id]=!isOpen;setOpen(o)}},h(Icon,{name:'file'}),'Бичвэр тайлбар унших'),
+        h('a',{className:'btn btn-y',href:'https://www.youtube.com/'+(c.videoId?'watch?v='+c.videoId:'results?search_query='+encodeURIComponent(c.title)),target:'_blank',rel:'noopener noreferrer'},h(Icon,{name:'ext'}),'YouTube дээр үзэх')),
+       h('div',{id:'sum-'+c.id,hidden:!isOpen,className:'text-lg p-4 rounded-xl',style:{borderLeft:'8px solid var(--yel2)'},'data-read':isOpen?'1':undefined},c.sum))
+     }))
+   ),
+
+   /* 3B. Research */
+   h(Research)
+  ,h(Quiz)
+  ),
+
+  /* 5. Footer */
+  h('footer',null,h('p',{className:'mx-auto max-w-6xl px-4 py-8 text-lg'},'© 2026 Дижитал Ертөнц — Хүн бүрд хүртээмжтэй цахим боловсролын платформ.')),
+
+  /* video modal */
+  modal&&h('div',{className:'fixed inset-0 z-50 flex items-center justify-center p-4',style:{background:'rgba(0,0,0,.9)'},onClick:function(){setModal(null)}},
+   h('div',{role:'dialog','aria-modal':'true','aria-label':modal.title,className:'card w-full max-w-3xl p-4',onClick:function(e){e.stopPropagation()}},
+    h('div',{className:'flex items-center justify-between gap-3 mb-3'},
+     h('h3',{className:'text-lg font-bold'},modal.title),
+     h('button',{ref:closeRef,type:'button',className:'btn btn-y','aria-label':'Хаах',onClick:function(){setModal(null)}},h(Icon,{name:'x'}))),
+    h('iframe',{title:modal.title,src:'https://www.youtube-nocookie.com/embed/'+modal.videoId,allow:'encrypted-media; picture-in-picture',allowFullScreen:true,style:{width:'100%',aspectRatio:'16/9',border:0,borderRadius:12,background:'#000'}})
+   ))
+ ));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+
+</body>
+</html>
